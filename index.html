@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="servitec.jpeg">
+	
+    <title>SERVITEC</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:#0f2027;
+            color:white;
+        }
+
+        header{
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            padding:30px;
+            text-align:center;
+        }
+
+        nav{
+            background-color:#111;
+            padding:15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            border-bottom: 2px solid #00c6ff;
+        }
+
+        nav a{
+            color:#00c6ff;
+            text-decoration:none;
+            font-weight:bold;
+            padding:10px 20px;
+            border-radius:5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover{
+            background-color:#00c6ff;
+            color:white;
+        }
+
+        .contenedor{
+            width:85%;
+            margin:auto;
+            padding:40px 0;
+        }
+
+        .tarjetas{
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background-color:#1c1c1c;
+            width:30%;
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:10px;
+            box-shadow:0px 0px 15px #00c6ff;
+            text-align:center;
+        }
+
+        .card h3{
+            color:#00c6ff;
+        }
+
+        footer{
+            background-color:#111;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+            color:gray;
+        }
+
+        button{
+            background-color:#00c6ff;
+            border:none;
+            padding:10px 20px;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background-color:#0072ff;
+        }
+		/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-color:rgba(0,0,0,0.7);
+}
+
+.modal-contenido{
+    background-color:#161b22;
+    width:50%;
+    margin:10% auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 20px #2575fc;
+    text-align:center;
+}
+
+.cerrar{
+    color:white;
+    float:right;
+    font-size:28px;
+    cursor:pointer;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+	<img src="servitec.jpeg" alt="servitec" width="200">
+        <h1>🛠️ Servicio de mantenimiento de equipos de cómputo 🛠️</h1>
+        <p> Venta de piezas y equipos </p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#rangos">Rangos de equipos</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="contenedor">
+
+        <section id="inicio">
+            <h2>⚙️Mantenimiento y Piezas de Equipo de Cómputo⚙️</h2>
+            <p>
+                En esta sección se proporcionará información sobre los diferentes servicios de mantenimiento
+                para equipos de cómputo, así como las piezas más comunes que se utilizan en computadoras de oficina y personalizadas.
+                Además, ofrecemos asesoría sobre el cuidado y optimización de tus dispositivos.
+            </p>
+			<center>
+			<video src ="importante.mp4"width="450" height="400" controls autoplay loop></video>
+</center>      
+	  </section>
+
+        <br>
+		<!-- MODAL -->
+<div id="miModal" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+        <h2 id="tituloModal"></h2>
+        <p id="textoModal"></p>
+    </div>
+</div>
+
+
+        <section id="rangos">
+            <h2>🖥️Equipos de Cómputo🖥️</h2>
+            <p>En esta sección encontrarás información sobre diferentes tipos de equipos de cómputo:</p>
+            <div class="tarjetas">
+                <div class="card">
+                    <h3>Equipos Básicos</h3>
+					 <img src="basico.jpeg" alt="basico" style="width:100%; border-radius:8px;">
+                    <p>Computadoras para tareas sencillas como navegar por internet y trabajar con documentos.</p>
+                    <button onclick="abrirModal('Equipos Básicos',
+'Son computadoras con procesadores básicos, 4-8GB de RAM y almacenamiento estándar. Ideales para tareas escolares y oficina.')">
+Leer más
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Equipos Medianos</h3>
+					 <img src="escritorio.jpg" alt="escritorio" style="width:100%; border-radius:8px;">
+                    <p>Computadoras con mayor capacidad para tareas más complejas como diseño y edición multimedia.</p>
+                    <button onclick="abrirModal('Equipos Medianos',
+'Incluyen mejores procesadores, 8-16GB de RAM y tarjetas gráficas dedicadas para diseño, edición y programación.')">
+Leer más
+</button>
+                </div>
+
+                <div class="card">
+                    <h3>Equipos Gamer</h3>
+					 <img src="gamer.jpg" alt="gamer" style="width:100%; border-radius:8px;">
+                    <p>Computadoras de alto rendimiento diseñadas para videojuegos y tareas gráficas intensivas.</p>
+                    <button onclick="abrirModal('Equipos Gamer',
+'Cuentan con tarjetas gráficas potentes, procesadores de alto rendimiento y sistemas de enfriamiento avanzados para videojuegos modernos.')">
+Leer más
+</button>
+
+                </div>
+            </div>
+        </section>
+
+        <br>
+		<center>
+<video src ="limpieza.mp4"width="450" height="400" controls autoplay loop></video>
+</center>
+        <section id="equipo">
+            <h2>Nuestro equipo</h2>
+            <p>
+                Jonathan Fabian Saucedo Vargas<br>
+				Armando Sanchez Hidalgo<br>
+				Esdras Alexis Durán López<br>
+				Hugo De Jesus Hidalgo Sanchez<br>
+            </p>
+        </section>
+
+<form id="formSolicitud">
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px;">
+            <label>Nombre:</label><br>
+            <input type="text" name="nombre" placeholder="Tu nombre" required style="width:100%; padding:10px; margin: 10px 0; border-radius:5px; border:none;">
+        </div>
+        <div style="flex: 1; min-width: 250px;">
+            <label>WhatsApp/Tel:</label><br>
+            <input type="tel" name="tel" placeholder="Tu número" required style="width:100%; padding:10px; margin: 10px 0; border-radius:5px; border:none;">
+        </div>
+    </div>
+
+    <label>Tipo de Equipo:</label><br>
+    <select name="equipo" style="width:100%; padding:10px; margin: 10px 0; border-radius:5px;">
+        <option>Laptop</option>
+        <option>PC de Escritorio</option>
+        <option>Consola / Otro</option>
+    </select><br><br>
+
+    <label>¿Qué servicio necesitas?</label><br>
+    <input type="radio" name="servicio" value="Mantenimiento"> Mantenimiento Preventivo 
+    <input type="radio" name="servicio" value="Reparacion" style="margin-left:15px;"> Reparación / Falla<br><br>
+
+    <label>Descripción del problema:</label><br>
+    <textarea name="problema" rows="4" placeholder="Ej: No enciende, pantalla rota..." style="width:100%; padding:10px; margin: 10px 0; border-radius:5px; border:none;"></textarea>
+
+    <center><button type="submit" style="margin-top:15px;">Enviar Solicitud</button></center>
+</form>
+
+<script>
+document.getElementById("formSolicitud").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Solicitud enviada correctamente");
+});
+</script>
+        <br>
+
+       <section id="contacto">
+    <h2>Redes Sociales</h2>
+    <p>Puedes encontrarnos en las siguientes redes sociales para más información o contacto:</p>
+
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://www.facebook.com/" target="_blank">
+            <img src="facebook.jpeg" alt="facebook" width="50">
+        </a>
+
+        <a href="https://www.instagram.com/" target="_blank">
+            <img src="instragram.jpeg" alt="instragram" width="50">
+        </a>
+
+        <a href="https://www.youtube.com/" target="_blank">
+            <img src="youtube.jpeg" alt="youtube" width="50">
+        </a>
+
+        <a href="https://t.me" target="_blank">
+            <img src="telegram.jpeg" alt="telegram" width="50">
+        </a>
+    </div>
+</section>
+
+    </div>
+
+    <footer>
+        <p>SERVITEC ®| universidad del Sur</p>
+    </footer>
+
+<script>
+function abrirModal(titulo, texto){
+    document.getElementById("miModal").style.display="block";
+    document.getElementById("tituloModal").innerText = titulo;
+    document.getElementById("textoModal").innerText = texto;
+}
+
+function cerrarModal(){
+    document.getElementById("miModal").style.display="none";
+}
+</script>
+
+
+</body>
+</html>
